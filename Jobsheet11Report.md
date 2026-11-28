@@ -686,3 +686,109 @@ public class SIAKAD07 {
 
 _notes: it is recommended to store the number of respondents and questions inconstants, for example final int NUM_RESPONDENTS = 10;. Every loop can then use the samebound, and the value is easy to change._
 
+**Answer:**
+
+The Code:
+
+```
+import java.util.Scanner;
+
+public class SurveyAverage {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        final int NUM_RESPONDENTS = 10;
+        final int NUM_QUESTIONS = 6;
+
+        int[][] survey = new int[NUM_RESPONDENTS][NUM_QUESTIONS];
+
+        for (int i = 0; i < NUM_RESPONDENTS; i++) {
+            System.out.println("\nRespondent " + (i + 1));
+
+            for (int j = 0; j < NUM_QUESTIONS; j++) {
+                System.out.print("Question " + (j + 1) + " (1-5): ");
+                survey[i][j] = input.nextInt();
+            }
+        }
+
+        System.out.println("\n=====================================");
+        System.out.println("Average score of each respondent:");
+
+        for (int i = 0; i < NUM_RESPONDENTS; i++) {
+            int sum = 0;
+
+            for (int j = 0; j < NUM_QUESTIONS; j++) {
+                sum += survey[i][j];
+            }
+
+            double average = (double) sum / NUM_QUESTIONS;
+
+            System.out.printf("Respondent %d: %.2f%n", i + 1, average);
+        }
+
+        System.out.println("\n=====================================");
+        System.out.println("Average score of each question:");
+
+        for (int j = 0; j < NUM_QUESTIONS; j++) {
+            int sum = 0;
+
+            for (int i = 0; i < NUM_RESPONDENTS; i++) {
+                sum += survey[i][j];
+            }
+
+            double average = (double) sum / NUM_RESPONDENTS;
+
+            System.out.printf("Question %d: %.2f%n", j + 1, average);
+        }
+
+        int total = 0;
+
+        for (int i = 0; i < NUM_RESPONDENTS; i++) {
+            for (int j = 0; j < NUM_QUESTIONS; j++) {
+                total += survey[i][j];
+            }
+        }
+
+        double overallAverage = (double) total / (NUM_RESPONDENTS * NUM_QUESTIONS);
+
+        System.out.println("\n=====================================");
+        System.out.printf("Overall average score: %.2f%n", overallAverage);
+
+        input.close();
+    }
+}
+```
+
+The Result:
+
+![result-experiment-assignment-1-jobsheet11](result-experiment-assignment-1-jobsheet11.png)
+
+![result-experiment-assignment-2-jobsheet11](result-experiment-assignment-2-jobsheet11.png)
+
+![result-experiment-assignment-3-jobsheet11](result-experiment-assignment-3-jobsheet11.png)
+
+![result-experiment-assignment-4-jobsheet11](result-experiment-assignment-4-jobsheet11.png)
+
+![result-experiment-assignment-5-jobsheet11](result-experiment-assignment-5-jobsheet11.png)
+
+# D. Reflection
+
+1. Name two real-world situations that can be modeled with a 2-dimensional array, andexplain what the rows and columns represent.
+
+   **Answer:**
+
+   * Student grades: Rows represent students, and columns represent subjects. Each cell stores a student's grade for a particular subject.
+   * Cinema seating: Rows represent seat rows in the cinema, and columns represent seat numbers in each row.
+
+2. What is the main difference between a square 2-dimensional array and a jagged array? Give one example use case for each.
+
+   **Answer:**
+   A square 2-dimensional array has the same number of rows and columns, while a jagged array has rows with different lengths.
+
+   * Square array example: A tic-tac-toe board with 3 rows and 3 columns.
+   * Jagged array example: Pascal's triangle, where each row contains a different number of elements.
+  
+3. In which part of this jobsheet did you make index mistakes most often? How can you prevent them?
+
+   **Answer:**
+   I made index mistakes most often when using nested loops to access elements in a 2-dimensional array. I can prevent them by checking the loop boundaries, using the          correct row and column indexes, and remembering that array indexes start from 0.
